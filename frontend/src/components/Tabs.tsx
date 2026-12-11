@@ -32,9 +32,9 @@ export function Tabs<T extends string>({
               aria-controls={`panel-${tab.id}`}
               onClick={() => onChange(tab.id)}
               className={cn(
-                'inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors',
+                'inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors',
                 active
-                  ? 'border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-300'
+                  ? 'border-brand-600 text-fg-heading dark:border-brand-400'
                   : 'border-transparent text-fg-muted hover:border-border-strong hover:text-fg',
               )}
             >
@@ -42,9 +42,9 @@ export function Tabs<T extends string>({
               {tab.count !== undefined && (
                 <span
                   className={cn(
-                    'rounded-full px-2 py-0.5 text-xs font-semibold',
+                    'rounded-full px-1.5 py-px text-[11.5px] font-medium tabular-nums',
                     active
-                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
+                      ? 'bg-brand-50 text-brand-800 dark:bg-brand-500/15 dark:text-brand-200'
                       : 'bg-surface-hover text-fg-muted',
                   )}
                 >

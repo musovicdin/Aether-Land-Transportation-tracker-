@@ -289,7 +289,7 @@ export function CargoOperationModal({
               <div>
                 <label
                   htmlFor="discrepancy-notes"
-                  className="block text-sm font-medium text-fg"
+                  className="block text-[13px] font-medium text-fg-heading"
                 >
                   What was wrong?
                 </label>
@@ -297,7 +297,7 @@ export function CargoOperationModal({
                   id="discrepancy-notes"
                   rows={2}
                   {...register('discrepancyNotes')}
-                  className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle"
+                  className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong"
                   placeholder="One pallet water-damaged, photographed, signed by the consignee…"
                 />
                 {errors.discrepancyNotes && (
@@ -311,14 +311,14 @@ export function CargoOperationModal({
         )}
 
         <div>
-          <label htmlFor="operation-notes" className="block text-sm font-medium text-fg">
+          <label htmlFor="operation-notes" className="block text-[13px] font-medium text-fg-heading">
             Notes
           </label>
           <textarea
             id="operation-notes"
             rows={2}
             {...register('notes')}
-            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle"
+            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong"
             placeholder="Sealed, seal number 55120…"
           />
           {errors.notes && (

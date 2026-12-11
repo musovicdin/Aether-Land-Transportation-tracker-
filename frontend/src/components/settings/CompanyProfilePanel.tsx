@@ -110,7 +110,7 @@ export function CompanyProfilePanel({ canEdit }: { canEdit: boolean }) {
         </SelectField>
 
         <div>
-          <p className="block text-sm font-medium text-fg">Company key</p>
+          <p className="block text-[13px] font-medium text-fg-heading">Company key</p>
           <p className="mt-1.5 font-mono text-sm text-fg-muted">{company.data?.slug}</p>
           <p className="mt-1.5 text-xs text-fg-muted">
             Permanent. It identifies your company internally and cannot be changed.

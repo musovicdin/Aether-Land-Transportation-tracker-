@@ -1,4 +1,4 @@
-import { ChevronDown, LogOut, Menu, Moon, Sun } from 'lucide-react'
+import { ChevronDown, Clock, LogOut, Menu, Moon, Sun } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useAuth } from '../hooks/useAuth'
@@ -36,8 +36,8 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
   const { user, company, role } = session
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface">
-      <div className="flex h-16 items-center gap-3 px-4 md:px-6">
+    <header className="sticky top-0 z-30 border-b border-border bg-surface/85 backdrop-blur-md">
+      <div className="flex h-16 items-center gap-3 px-4 md:px-8">
         <Button
           variant="secondary"
           size="sm"
@@ -47,10 +47,18 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
           icon={<Menu size={18} aria-hidden />}
         />
 
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-fg-heading">{company.name}</p>
-          <p className="truncate text-xs text-fg-muted">{company.timezone}</p>
-        </div>
+        <p className="min-w-0 truncate text-sm font-semibold text-fg-heading lg:hidden">
+          {company.name}
+        </p>
+
+        <p
+          className="hidden items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-2.5 py-1 text-xs text-fg-muted sm:inline-flex"
+          title="Times across the app are shown in the company's time zone"
+        >
+          <Clock size={13} aria-hidden />
+          Company time
+          <span className="font-mono text-fg">{company.timezone}</span>
+        </p>
 
         <div className="ml-auto flex items-center gap-2">
           <Button
@@ -70,7 +78,7 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-2 rounded-lg p-1 hover:bg-surface-hover"
+              className="flex items-center gap-2.5 rounded-xl py-1 pr-2 pl-1 hover:bg-surface-hover"
             >
               <Avatar firstName={user.firstName} lastName={user.lastName} size="sm" />
               <span className="hidden text-left sm:block">

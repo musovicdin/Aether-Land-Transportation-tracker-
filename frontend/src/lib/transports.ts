@@ -23,16 +23,16 @@ export const TRANSPORT_STATUS_LABELS: Record<TransportStatus, string> = {
 }
 
 export const TRANSPORT_STATUS_TONES: Record<TransportStatus, BadgeTone> = {
-  draft: 'gray',
-  planned: 'brand',
-  ready_for_dispatch: 'brand',
-  loading: 'warning',
-  dispatched: 'info',
-  in_transit: 'info',
-  arrived: 'warning',
-  unloading: 'warning',
+  draft: 'outline',
+  planned: 'gray',
+  ready_for_dispatch: 'sky',
+  loading: 'violet',
+  dispatched: 'indigo',
+  in_transit: 'brand',
+  arrived: 'teal',
+  unloading: 'teal',
   completed: 'success',
-  cancelled: 'gray',
+  cancelled: 'error-outline',
 }
 
 export const TRANSPORT_PRIORITY_LABELS: Record<TransportPriority, string> = {
@@ -43,7 +43,7 @@ export const TRANSPORT_PRIORITY_LABELS: Record<TransportPriority, string> = {
 
 export const TRANSPORT_PRIORITY_TONES: Record<TransportPriority, BadgeTone> = {
   normal: 'gray',
-  high: 'warning',
+  high: 'indigo',
   urgent: 'error',
 }
 
@@ -125,8 +125,8 @@ export const STOP_STATUS_LABELS: Record<StopStatus, string> = {
 
 export const STOP_STATUS_TONES: Record<StopStatus, BadgeTone> = {
   pending: 'gray',
-  arrived: 'info',
-  in_progress: 'warning',
+  arrived: 'teal',
+  in_progress: 'violet',
   completed: 'success',
 }
 

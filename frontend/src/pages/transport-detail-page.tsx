@@ -10,6 +10,7 @@ import { Skeleton } from '../components/Skeleton'
 import { AssignmentPanel } from '../components/transports/AssignmentPanel'
 import { StatusActions } from '../components/transports/StatusActions'
 import { StopsPanel } from '../components/transports/StopsPanel'
+import { StopProgress } from '../components/transports/StopProgress'
 import { TransportFormModal } from '../components/transports/TransportFormModal'
 import { BlockchainPanel } from '../components/transports/BlockchainPanel'
 import { TransportTimeline } from '../components/transports/TransportTimeline'
@@ -108,45 +109,82 @@ export function TransportDetailPage() {
         </Link>
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-mono text-2xl font-semibold text-fg-heading">
-              {data.reference}
-            </h1>
-            <Badge tone={TRANSPORT_STATUS_TONES[data.status]} dot>
-              {TRANSPORT_STATUS_LABELS[data.status]}
-            </Badge>
-            {data.priority !== 'normal' && (
-              <Badge tone={TRANSPORT_PRIORITY_TONES[data.priority]}>
-                {TRANSPORT_PRIORITY_LABELS[data.priority]}
+      <Card padded={false}>
+        <div className="flex flex-wrap items-start justify-between gap-4 p-5 md:p-6">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-mono text-[26px] leading-8 font-semibold tracking-tight text-fg-heading">
+                {data.reference}
+              </h1>
+              <Badge tone={TRANSPORT_STATUS_TONES[data.status]} dot>
+                {TRANSPORT_STATUS_LABELS[data.status]}
               </Badge>
-            )}
+              {data.hasException && <Badge tone="error">Exception</Badge>}
+              {data.isDelayed && <Badge tone="warning">Delayed</Badge>}
+              {data.priority !== 'normal' && (
+                <Badge tone={TRANSPORT_PRIORITY_TONES[data.priority]}>
+                  {TRANSPORT_PRIORITY_LABELS[data.priority]} priority
+                </Badge>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-fg-muted">{data.description ?? 'No description'}</p>
           </div>
-          <p className="mt-1 text-sm text-fg-muted">
-            {data.description ?? 'No description'}
-          </p>
-          {describeRoute(data.route) && (
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-fg">
-              <MapPin size={14} aria-hidden className="shrink-0 text-fg-subtle" />
-              {describeRoute(data.route)}
-              <span className="text-fg-muted">
-                · {data.route.completedStops}/{data.route.stopCount} served
-              </span>
-            </p>
+
+          {canWrite && !frozen && (
+            <Button
+              variant="secondary"
+              icon={<Pencil size={15} aria-hidden />}
+              onClick={() => setEditing(true)}
+            >
+              Edit details
+            </Button>
           )}
         </div>
 
-        {canWrite && !frozen && (
-          <Button
-            variant="secondary"
-            icon={<Pencil size={15} aria-hidden />}
-            onClick={() => setEditing(true)}
-          >
-            Edit details
-          </Button>
-        )}
-      </div>
+        <dl className="grid grid-cols-1 gap-px border-t border-border-subtle bg-border-subtle sm:grid-cols-2 xl:grid-cols-4">
+          <div className="bg-surface px-5 py-3.5 md:px-6">
+            <dt className="flex items-center gap-1.5 text-xs text-fg-muted">
+              <MapPin size={13} aria-hidden />
+              Route
+            </dt>
+            <dd className="mt-1 text-[13px] text-fg-heading">
+              {describeRoute(data.route) ?? 'No stops yet'}
+            </dd>
+          </div>
+          <div className="bg-surface px-5 py-3.5 md:px-6">
+            <dt className="text-xs text-fg-muted">Stops</dt>
+            <dd className="mt-1.5">
+              <StopProgress
+                completed={data.route.completedStops}
+                total={data.route.stopCount}
+                className="max-w-48"
+              />
+            </dd>
+          </div>
+          <div className="bg-surface px-5 py-3.5 md:px-6">
+            <dt className="text-xs text-fg-muted">Vehicle</dt>
+            <dd className="mt-1 text-[13px]">
+              {data.vehicle ? (
+                <span className="font-mono text-fg-heading">{data.vehicle.plate}</span>
+              ) : (
+                <span className="text-fg-subtle">Not assigned</span>
+              )}
+            </dd>
+          </div>
+          <div className="bg-surface px-5 py-3.5 md:px-6">
+            <dt className="text-xs text-fg-muted">Driver</dt>
+            <dd className="mt-1 text-[13px]">
+              {data.driver ? (
+                <span className="text-fg-heading">
+                  {data.driver.firstName} {data.driver.lastName}
+                </span>
+              ) : (
+                <span className="text-fg-subtle">Not assigned</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </Card>
 
       {data.isDelayed && (
         <div className="flex items-start gap-3 rounded-lg bg-warning-50 px-4 py-3 dark:bg-warning-500/15">

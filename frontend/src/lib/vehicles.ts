@@ -18,7 +18,7 @@ export const VEHICLE_STATUS_LABELS: Record<VehicleStatus, string> = {
 
 export const VEHICLE_STATUS_TONES: Record<VehicleStatus, BadgeTone> = {
   available: 'success',
-  assigned: 'info',
+  assigned: 'brand',
   maintenance: 'warning',
   inactive: 'gray',
 }

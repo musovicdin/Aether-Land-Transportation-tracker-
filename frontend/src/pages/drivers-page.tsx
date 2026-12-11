@@ -33,6 +33,7 @@ import {
   type LicenceStatus,
   type UserSettableDriverStatus,
 } from '../types/drivers'
+import { InlineSelect } from '../components/InlineSelect'
 
 const INITIAL: DriverQuery = {
   page: 1,
@@ -144,14 +145,13 @@ export function DriversPage() {
             align: 'right',
             cell: (driver: Driver) => (
               <div className="flex items-center justify-end gap-2">
-                <select
+                <InlineSelect
                   value={driver.status === 'assigned' ? '' : driver.status}
                   aria-label={`Status for ${driverFullName(driver)}`}
                   disabled={driver.status === 'assigned' || setStatus.isPending}
                   onChange={(event) =>
                     void changeStatus(driver, event.target.value as UserSettableDriverStatus)
                   }
-                  className="h-9 rounded-lg border border-border bg-surface px-2 text-sm text-fg disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {driver.status === 'assigned' && (
                     <option value="">{DRIVER_STATUS_LABELS.assigned}</option>
@@ -161,7 +161,7 @@ export function DriversPage() {
                       {DRIVER_STATUS_LABELS[status]}
                     </option>
                   ))}
-                </select>
+                </InlineSelect>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -273,6 +273,7 @@ export function DriversPage() {
 
             <FilterSelect
               label="Sort"
+              highlight={false}
               value={`${query.sort}:${query.direction}`}
               onChange={(value) => {
                 const [sort, direction] = value.split(':')

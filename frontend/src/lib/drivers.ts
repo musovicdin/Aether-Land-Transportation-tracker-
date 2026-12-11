@@ -10,7 +10,7 @@ export const DRIVER_STATUS_LABELS: Record<DriverStatus, string> = {
 
 export const DRIVER_STATUS_TONES: Record<DriverStatus, BadgeTone> = {
   available: 'success',
-  assigned: 'info',
+  assigned: 'brand',
   on_leave: 'warning',
   inactive: 'gray',
 }

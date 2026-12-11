@@ -31,6 +31,7 @@ import {
   type VehicleStatus,
   type VehicleType,
 } from '../types/vehicles'
+import { InlineSelect } from '../components/InlineSelect'
 
 const INITIAL: VehicleQuery = {
   page: 1,
@@ -127,14 +128,13 @@ export function VehiclesPage() {
             align: 'right',
             cell: (vehicle: Vehicle) => (
               <div className="flex items-center justify-end gap-2">
-                <select
+                <InlineSelect
                   value={vehicle.status === 'assigned' ? '' : vehicle.status}
                   aria-label={`Status for ${vehicle.plate}`}
                   disabled={vehicle.status === 'assigned' || setStatus.isPending}
                   onChange={(event) =>
                     void changeStatus(vehicle, event.target.value as UserSettableVehicleStatus)
                   }
-                  className="h-9 rounded-lg border border-border bg-surface px-2 text-sm text-fg disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {vehicle.status === 'assigned' && (
                     <option value="">{VEHICLE_STATUS_LABELS.assigned}</option>
@@ -144,7 +144,7 @@ export function VehiclesPage() {
                       {VEHICLE_STATUS_LABELS[status]}
                     </option>
                   ))}
-                </select>
+                </InlineSelect>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -229,6 +229,7 @@ export function VehiclesPage() {
 
             <FilterSelect
               label="Sort"
+              highlight={false}
               value={`${query.sort}:${query.direction}`}
               onChange={(value) => {
                 const [sort, direction] = value.split(':')

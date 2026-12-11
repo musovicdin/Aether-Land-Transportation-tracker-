@@ -206,6 +206,7 @@ export function LocationsPage() {
 
             <FilterSelect
               label="Sort"
+              highlight={false}
               value={`${query.sort}:${query.direction}`}
               onChange={(value) => {
                 const [sort, direction] = value.split(':')

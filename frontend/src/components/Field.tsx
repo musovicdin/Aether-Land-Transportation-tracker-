@@ -4,7 +4,7 @@ import { forwardRef, useId } from 'react'
 import { cn } from '../lib/cn'
 
 const CONTROL =
-  'h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-error-500'
+  'h-10 w-full rounded-lg border border-border bg-surface px-3 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:opacity-70 aria-invalid:border-error-500'
 
 function useFieldIds(explicit?: string) {
   const generated = useId()
@@ -39,7 +39,7 @@ function Wrapper({
       <label
         htmlFor={id}
         className={cn(
-          'block text-sm font-medium text-fg',
+          'block text-[13px] font-medium text-fg-heading',
           srOnlyLabel && 'sr-only',
         )}
       >

@@ -20,6 +20,7 @@ import { Card, CardHeader } from '../Card'
 import { DataTable, type Column } from '../DataTable'
 import { EmptyState } from '../EmptyState'
 import { InviteMemberModal } from './InviteMemberModal'
+import { InlineSelect } from '../InlineSelect'
 
 export function MembersPanel({ timezone }: { timezone: string }) {
   const { session } = useAuth()
@@ -66,19 +67,18 @@ export function MembersPanel({ timezone }: { timezone: string }) {
             {ROLE_LABELS[member.role]}
           </Badge>
         ) : (
-          <select
+          <InlineSelect
             value={member.role}
             aria-label={`Role for ${member.firstName} ${member.lastName}`}
             disabled={updateMember.isPending}
             onChange={(e) => void change(member.membershipId, { role: e.target.value as CompanyRole })}
-            className="h-9 rounded-lg border border-border bg-surface px-2 text-sm text-fg disabled:opacity-60"
           >
             {ROLE_ORDER.map((role) => (
               <option key={role} value={role}>
                 {ROLE_LABELS[role]}
               </option>
             ))}
-          </select>
+          </InlineSelect>
         ),
     },
     {

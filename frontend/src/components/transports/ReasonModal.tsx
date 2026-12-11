@@ -61,7 +61,7 @@ export function ReasonModal({
         </p>
       )}
 
-      <label htmlFor="reason-field" className="block text-sm font-medium text-fg">
+      <label htmlFor="reason-field" className="block text-[13px] font-medium text-fg-heading">
         {label}
       </label>
       <textarea
@@ -70,7 +70,7 @@ export function ReasonModal({
         autoFocus
         value={reason}
         onChange={(event) => setReason(event.target.value)}
-        className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle"
+        className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong"
         placeholder="Recorded on the timeline, permanently."
       />
     </Modal>

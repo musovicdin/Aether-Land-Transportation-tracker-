@@ -13,16 +13,17 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:hover:bg-brand-600',
+  primary:
+    'bg-brand-600 font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_1px_2px_rgb(14_21_37/0.12)] hover:bg-brand-700 disabled:hover:bg-brand-600',
   secondary:
-    'border border-border bg-surface text-fg hover:bg-surface-hover disabled:hover:bg-surface',
+    'border border-border-strong/70 bg-surface text-fg-heading hover:bg-surface-hover disabled:hover:bg-surface',
   ghost: 'text-fg-muted hover:bg-surface-hover hover:text-fg',
   danger: 'bg-error-600 text-white hover:bg-error-700 disabled:hover:bg-error-600',
 }
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-9 gap-1.5 px-3 text-sm',
-  md: 'h-10 gap-2 px-4 text-sm',
+  sm: 'h-8 gap-1.5 px-3 text-[13px]',
+  md: 'h-10 gap-2 px-4 text-[13.5px]',
 }
 
 export function Button({

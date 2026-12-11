@@ -284,14 +284,14 @@ export function TransportFormModal({
         </fieldset>
 
         <div>
-          <label htmlFor="transport-notes" className="block text-sm font-medium text-fg">
+          <label htmlFor="transport-notes" className="block text-[13px] font-medium text-fg-heading">
             Notes
           </label>
           <textarea
             id="transport-notes"
             rows={3}
             {...register('notes')}
-            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle"
+            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong"
             placeholder="Access instructions, contacts, anything the driver needs…"
           />
           {errors.notes && (

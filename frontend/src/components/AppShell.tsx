@@ -59,11 +59,12 @@ export function AppShell() {
         onToggleCollapsed={toggleCollapsed}
         onNavigate={closeMobile}
         hasRole={hasRole}
+        companyName={session.company.name}
       />
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-gray-950/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-gray-950/60 backdrop-blur-[2px] lg:hidden"
           aria-hidden
           onClick={closeMobile}
         />
@@ -71,8 +72,8 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenSidebar={() => setMobileOpen(true)} />
-        <main id="main" className="flex-1 px-4 py-6 md:px-6 md:py-8">
-          <div className="mx-auto max-w-7xl">
+        <main id="main" className="flex-1 px-4 py-6 md:px-8 md:py-7">
+          <div className="mx-auto max-w-350">
             <Outlet />
           </div>
         </main>
