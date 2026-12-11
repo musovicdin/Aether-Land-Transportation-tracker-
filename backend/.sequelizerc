@@ -1,0 +1,12 @@
+// Tells sequelize-cli where things live. Migrations/seeders are plain CommonJS
+// .js files so the CLI can run them with no TypeScript build step — the
+// package.json in each of those folders pins them to CommonJS, since the
+// backend itself is an ES module.
+const path = require('node:path');
+
+module.exports = {
+  config: path.resolve('src', 'db', 'config.cjs'),
+  'migrations-path': path.resolve('migrations'),
+  'seeders-path': path.resolve('seeders'),
+  'models-path': path.resolve('src', 'models'),
+};

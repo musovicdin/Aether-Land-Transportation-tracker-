@@ -1,0 +1,37 @@
+{
+  "name": "aether",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Aether monorepo \u2014 React/Vite frontend, Express/Sequelize backend, Postgres in Docker.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "driver"
+  ],
+  "scripts": {
+    "dev": "concurrently -n db,api,web,drv -c magenta,cyan,green,yellow \"npm:dev:db\" \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:driver\"",
+    "dev:db": "docker compose up postgres",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend && npm run build --workspace driver",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres",
+    "db:logs": "docker compose logs -f postgres",
+    "db:psql": "docker compose exec postgres psql -U aether -d aether",
+    "migrate": "npm run migrate --workspace backend",
+    "migrate:undo": "npm run migrate:undo --workspace backend",
+    "seed": "npm run seed --workspace backend",
+    "dev:driver": "npm run dev --workspace driver"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
