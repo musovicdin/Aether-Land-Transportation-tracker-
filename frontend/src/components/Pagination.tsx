@@ -38,14 +38,14 @@ export function Pagination({
   const to = Math.min(page * pageSize, total)
 
   const button =
-    'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-border px-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40'
+    'inline-flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40'
 
   return (
     <nav
       aria-label="Pagination"
-      className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3.5"
+      className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3"
     >
-      <p className="text-sm text-fg-muted">
+      <p className="text-[13px] text-fg-muted">
         Showing <span className="font-medium text-fg">{from}</span>–
         <span className="font-medium text-fg">{to}</span> of{' '}
         <span className="font-medium text-fg">{total}</span>
@@ -55,7 +55,7 @@ export function Pagination({
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            className={cn(button, 'text-fg-muted hover:text-fg-heading')}
+            className={cn(button, 'border-border text-fg-muted hover:bg-surface-hover hover:text-fg-heading')}
             onClick={() => onChange(page - 1)}
             disabled={page <= 1}
             aria-label="Previous page"
@@ -77,8 +77,8 @@ export function Pagination({
                 className={cn(
                   button,
                   entry === page
-                    ? 'border-brand-600 bg-brand-600 text-white'
-                    : 'text-fg hover:text-fg-heading',
+                    ? 'border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-200'
+                    : 'border-border text-fg hover:bg-surface-hover hover:text-fg-heading',
                 )}
               >
                 {entry}
@@ -88,7 +88,7 @@ export function Pagination({
 
           <button
             type="button"
-            className={cn(button, 'text-fg-muted hover:text-fg-heading')}
+            className={cn(button, 'border-border text-fg-muted hover:bg-surface-hover hover:text-fg-heading')}
             onClick={() => onChange(page + 1)}
             disabled={page >= totalPages}
             aria-label="Next page"

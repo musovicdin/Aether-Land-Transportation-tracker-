@@ -211,7 +211,10 @@ A raw palette colour in a component is a bug: it will not invert in dark mode.
 The exception is a deliberate `dark:` pair inside a status map (see `Badge.tsx`).
 
 **`brand-600` is the action colour, not `brand-500`.** White on `brand-500` is
-3.24:1 and fails WCAG AA; `brand-600` is 4.57:1. Do not "brighten" buttons.
+4.14:1 and fails WCAG AA; `brand-600` is 5.18:1. Do not "brighten" buttons.
+
+**The sidebar is dark ink in both themes.** Inside it use the `sidebar-*`
+tokens only — the page's `fg-*` tokens are dark text and vanish there.
 
 **Compose from the primitives** in `src/components/` — `Button` `Card`
 `CardHeader` `Badge` `DataTable` `Modal` `Tabs` `TextField` `SelectField`
@@ -327,6 +330,18 @@ when there are some. A feed writing a row every 5 seconds would otherwise make
 the operational history unreadable — and the fix is a view filter, never a
 missing row.
 
+## Every reference and every stop count looks the same everywhere
+
+`TransportReference` renders a transport's reference — monospaced, never
+wrapping, linked to its page — and `StopProgress` renders "n of m served" as
+segments. Use them wherever either appears (tables, cards, the activity feed,
+report cells) instead of formatting one inline: a reference that wraps into
+"TR-2026-" / "0001" in one table and not another was the first thing the
+redesign found.
+
+Plates, coordinates and time zones are `font-mono` too. They are codes, not
+words.
+
 ## The dashboard renders one response, and nothing is mocked
 
 `useDashboard` polls `GET /api/dashboard` every 30 seconds for the whole screen,
@@ -336,6 +351,11 @@ Every number comes from the tenant's own records. A plausible-looking placeholde
 KPI is worse than an absent one, because it reads as authoritative — if a number
 is not available, the tile is not drawn.
 
+- **"Needs attention" replaced the delayed-transports table.** It lists open
+  exceptions first, then delays, from `activeTransports` and
+  `delayedTransports` — both already filtered to journeys under way, so it can
+  never disagree with the Delayed tile above it. It is a view of data already
+  in the response, not a new query.
 - **Ten status bars, one hue.** `StatusDistribution` uses `bg-brand-500` for all
   ten: it is one series, and bar length is the entire encoding. Ten invented
   hues would imply ten categories that mean something.
@@ -483,10 +503,10 @@ reports are built. **The PRD §13 build order is complete.**
 | Auth | `providers/AuthProvider.tsx` + `authContext.ts`, `hooks/useAuth.ts`, `lib/sessionEvents.ts`, `components/ProtectedRoute.tsx` |
 | Tracking | `pages/tracking-page.tsx` |
 | Live map | `components/map/LiveMap.tsx`, `components/map/fleetIcons.ts`, `hooks/useFleet.ts`, `types/tracking.ts` |
-| Dashboard | `pages/dashboard-page.tsx`, `components/dashboard/{StatTile,StatusDistribution,FleetAvailability}.tsx`, `hooks/useDashboard.ts` |
+| Dashboard | `pages/dashboard-page.tsx`, `components/dashboard/{StatStrip,StatTile,StatusDistribution,FleetAvailability}.tsx`, `hooks/useDashboard.ts` |
 | Assistant | `components/dashboard/AssistantPanel.tsx`, `hooks/useAssistant.ts`, `types/assistant.ts` |
 | Reports | `pages/reports-page.tsx`, `components/reports/{ReportCell,ReportFilterBar}.tsx`, `hooks/useReport.ts`, `lib/reports.ts`, `types/reports.ts` |
-| Shared | `components/Expandable.tsx` |
+| Shared | `components/Expandable.tsx`, `components/InlineSelect.tsx` (a select inside a table row), `components/transports/{TransportReference,StopProgress}.tsx` |
 | Settings | `pages/settings-page.tsx`, `components/settings/{MembersPanel,InviteMemberModal,CompanyProfilePanel}.tsx` |
 | Data hooks | `hooks/useMembers.ts`, `hooks/useCompany.ts` |
 | Public pages | `pages/login-page.tsx`, `pages/accept-invite-page.tsx` |

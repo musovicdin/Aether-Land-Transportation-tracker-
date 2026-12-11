@@ -58,7 +58,9 @@ export function Sidebar({
   onToggleCollapsed,
   onNavigate,
   hasRole,
+  companyName,
 }: {
+  companyName: string
   collapsed: boolean
   mobileOpen: boolean
   onToggleCollapsed: () => void
@@ -69,7 +71,7 @@ export function Sidebar({
     <aside
       aria-label="Main navigation"
       className={cn(
-        'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-sidebar-border bg-sidebar px-3 transition-[width,transform] duration-200 lg:static lg:translate-x-0',
+        'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-sidebar-border bg-sidebar px-3 text-sidebar-fg transition-[width,transform] duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0',
         collapsed ? 'w-sidebar-collapsed' : 'w-sidebar',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
       )}
@@ -83,12 +85,21 @@ export function Sidebar({
         <NavLink
           to="/"
           onClick={onNavigate}
-          className="flex items-center gap-2.5 rounded-lg font-semibold text-fg-heading"
+          className="flex min-w-0 items-center gap-2.5 rounded-lg"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-600 text-white">
             <Truck size={18} aria-hidden />
           </span>
-          {!collapsed && <span className="text-base tracking-tight">Aether</span>}
+          {!collapsed && (
+            <span className="min-w-0">
+              <span className="block text-[15px] leading-5 font-semibold tracking-tight text-white">
+                Aether
+              </span>
+              <span className="block truncate text-[11px] leading-4 text-sidebar-fg-muted">
+                {companyName}
+              </span>
+            </span>
+          )}
         </NavLink>
 
         {!collapsed && (
@@ -96,7 +107,7 @@ export function Sidebar({
             type="button"
             onClick={onToggleCollapsed}
             aria-label="Collapse sidebar"
-            className="hidden size-8 items-center justify-center rounded-lg border border-sidebar-border text-sidebar-fg hover:bg-sidebar-active lg:flex"
+            className="hidden size-8 shrink-0 items-center justify-center rounded-lg text-sidebar-fg-muted hover:bg-sidebar-hover hover:text-sidebar-fg-active lg:flex"
           >
             <ChevronLeft size={16} aria-hidden />
           </button>
@@ -111,11 +122,11 @@ export function Sidebar({
           return (
             <nav key={section.title} aria-label={section.title}>
               {!collapsed && (
-                <h2 className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-fg-subtle uppercase">
+                <h2 className="mb-1.5 px-3 text-[11px] font-medium tracking-[0.08em] text-sidebar-fg-muted uppercase">
                   {section.title}
                 </h2>
               )}
-              <ul className="flex flex-col gap-1">
+              <ul className="flex flex-col gap-0.5">
                 {items.map((item) => (
                   <li key={item.to}>
                     <NavLink
@@ -125,15 +136,15 @@ export function Sidebar({
                       title={collapsed ? item.label : undefined}
                       className={({ isActive }) =>
                         cn(
-                          'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                          'flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors',
                           collapsed && 'justify-center',
                           isActive
                             ? 'bg-sidebar-active text-sidebar-fg-active'
-                            : 'text-sidebar-fg hover:bg-sidebar-active hover:text-sidebar-fg-active',
+                            : 'text-sidebar-fg hover:bg-sidebar-hover hover:text-sidebar-fg-active',
                         )
                       }
                     >
-                      <item.icon size={20} aria-hidden className="shrink-0" />
+                      <item.icon size={18} aria-hidden className="shrink-0" />
                       {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
                     </NavLink>
                   </li>
@@ -149,7 +160,7 @@ export function Sidebar({
           type="button"
           onClick={onToggleCollapsed}
           aria-label="Expand sidebar"
-          className="mb-4 hidden h-9 items-center justify-center rounded-lg border border-sidebar-border text-sidebar-fg hover:bg-sidebar-active lg:flex"
+          className="mb-4 hidden h-9 items-center justify-center rounded-lg text-sidebar-fg-muted hover:bg-sidebar-hover hover:text-sidebar-fg-active lg:flex"
         >
           <ChevronLeft size={16} aria-hidden className="rotate-180" />
         </button>

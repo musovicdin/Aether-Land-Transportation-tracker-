@@ -186,14 +186,14 @@ export function StopFormModal({
         </div>
 
         <div>
-          <label htmlFor="stop-notes" className="block text-sm font-medium text-fg">
+          <label htmlFor="stop-notes" className="block text-[13px] font-medium text-fg-heading">
             Instructions for this visit
           </label>
           <textarea
             id="stop-notes"
             rows={2}
             {...register('notes')}
-            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle"
+            className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13.5px] text-fg-heading shadow-xs transition-colors placeholder:text-fg-subtle hover:border-border-strong"
             placeholder="Gate 4, ask for the shift lead…"
           />
           {errors.notes && (

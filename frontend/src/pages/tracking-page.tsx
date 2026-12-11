@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { MapPin, Satellite, Search, TriangleAlert, User as UserIcon, Truck } from 'lucide-react'
 
 import { Badge } from '../components/Badge'
 import { Card } from '../components/Card'
+import { TransportReference } from '../components/transports/TransportReference'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { Skeleton } from '../components/Skeleton'
@@ -48,7 +48,7 @@ function Times({
 }) {
   return (
     <div>
-      <dt className="text-xs text-fg-subtle">{label}</dt>
+      <dt className="text-xs text-fg-muted">{label}</dt>
       <dd className="mt-0.5 text-sm text-fg">
         {actual ? (
           <span className="font-medium">{formatDateTime(actual, timeZone)}</span>
@@ -105,12 +105,11 @@ function TrackingCard({ transport, timeZone }: { transport: Transport; timeZone:
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <Link
-            to={`/transports/${transport.id}`}
-            className="rounded text-base font-semibold text-fg-heading hover:text-brand-600 dark:hover:text-brand-300"
-          >
-            {transport.reference}
-          </Link>
+          <TransportReference
+            id={transport.id}
+            reference={transport.reference}
+            className="text-base font-semibold"
+          />
           <p className="mt-0.5 text-sm text-fg-muted">{describeRoute(transport.route)}</p>
         </div>
 
@@ -137,7 +136,7 @@ function TrackingCard({ transport, timeZone }: { transport: Transport; timeZone:
 
       {route.stopCount > 0 && (
         <div className="mt-4">
-          <div className="flex items-center justify-between text-xs text-fg-subtle">
+          <div className="flex items-center justify-between text-xs text-fg-muted">
             <span>Stops served</span>
             <span>
               {route.completedStops} of {route.stopCount}
@@ -146,26 +145,33 @@ function TrackingCard({ transport, timeZone }: { transport: Transport; timeZone:
             </span>
           </div>
           <div
-            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-subtle"
+            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-border dark:bg-border-strong"
             role="progressbar"
             aria-valuenow={route.completedStops}
             aria-valuemin={0}
             aria-valuemax={route.stopCount}
             aria-label={`${route.completedStops} of ${route.stopCount} stops served`}
           >
-            <div className="h-full rounded-full bg-brand-500" style={{ width: `${served}%` }} />
+            <div
+              className={
+                route.completedStops === route.stopCount
+                  ? 'h-full rounded-full bg-chart-available'
+                  : 'h-full rounded-full bg-brand-600 dark:bg-brand-400'
+              }
+              style={{ width: `${served}%` }}
+            />
           </div>
         </div>
       )}
 
-      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border-subtle pt-4 sm:grid-cols-4">
         <div>
-          <dt className="text-xs text-fg-subtle">Vehicle</dt>
+          <dt className="text-xs text-fg-muted">Vehicle</dt>
           <dd className="mt-0.5 flex items-center gap-1.5 text-sm text-fg">
             {transport.vehicle ? (
               <>
                 <Truck size={14} className="text-fg-muted" aria-hidden />
-                {transport.vehicle.plate}
+                <span className="font-mono">{transport.vehicle.plate}</span>
               </>
             ) : (
               <span className="text-fg-muted">unassigned</span>
@@ -173,7 +179,7 @@ function TrackingCard({ transport, timeZone }: { transport: Transport; timeZone:
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-fg-subtle">Driver</dt>
+          <dt className="text-xs text-fg-muted">Driver</dt>
           <dd className="mt-0.5 text-sm text-fg">
             {transport.driver ? (
               `${transport.driver.firstName} ${transport.driver.lastName}`

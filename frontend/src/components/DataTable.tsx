@@ -36,7 +36,7 @@ export function DataTable<T>({
   density = 'comfortable',
   caption,
 }: Props<T>) {
-  const cellPad = density === 'compact' ? 'px-4 py-2' : 'px-5 py-3.5'
+  const cellPad = density === 'compact' ? 'px-4 py-2.5' : 'px-4 py-3.5'
 
   if (isLoading) {
     return <SkeletonRows rows={5} cols={Math.min(columns.length, 5)} />
@@ -48,7 +48,7 @@ export function DataTable<T>({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left text-[13px] leading-5">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr className="border-b border-border bg-surface-subtle">
@@ -57,8 +57,7 @@ export function DataTable<T>({
                 key={col.header}
                 scope="col"
                 className={cn(
-                  cellPad,
-                  'text-xs font-semibold tracking-wide text-fg-muted uppercase',
+                  'px-4 py-2.5 text-xs font-medium whitespace-nowrap text-fg-muted',
                   col.align === 'right' && 'text-right',
                   col.hideBelow && HIDE[col.hideBelow],
                 )}
@@ -72,7 +71,7 @@ export function DataTable<T>({
           {rows.map((row) => (
             <tr
               key={rowKey(row)}
-              className="border-b border-border last:border-0 hover:bg-surface-subtle"
+              className="border-b border-border-subtle transition-colors last:border-0 hover:bg-surface-subtle"
             >
               {columns.map((col) => (
                 <td

@@ -100,7 +100,7 @@ export function StatusActions({ transport }: { transport: Transport }) {
               <Button
                 key={status}
                 size="sm"
-                variant={status === 'completed' ? 'primary' : 'secondary'}
+                variant={status === 'draft' ? 'secondary' : 'primary'}
                 loading={setStatus.isPending}
                 onClick={() => void move(status)}
                 icon={status === 'completed' ? <CircleCheck size={15} aria-hidden /> : undefined}

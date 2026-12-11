@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 
-import { Card } from '../Card'
+import { cn } from '../../lib/cn'
 
 export function StatTile({
   label,
@@ -8,35 +8,61 @@ export function StatTile({
   hint,
   icon: Icon,
   tone = 'neutral',
+  outOf,
 }: {
   label: string
   value: number
   hint?: string
   icon: LucideIcon
   tone?: 'neutral' | 'alert'
+  outOf?: number
 }) {
   const alert = tone === 'alert' && value > 0
+  const share = outOf ? Math.min(100, Math.round((value / outOf) * 100)) : 0
 
   return (
-    <Card className="min-w-0">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium text-fg-muted">{label}</p>
-        <Icon
-          size={16}
-          aria-hidden
-          className={alert ? 'shrink-0 text-warning-600' : 'shrink-0 text-fg-subtle'}
-        />
-      </div>
+    <div
+      className={cn(
+        'min-w-0 bg-surface px-5 py-4',
+        alert && 'bg-warning-25 dark:bg-warning-500/10',
+      )}
+    >
       <p
-        className={
-          alert
-            ? 'mt-2 text-3xl font-semibold tabular-nums text-warning-700 dark:text-warning-400'
-            : 'mt-2 text-3xl font-semibold tabular-nums text-fg-heading'
-        }
+        className={cn(
+          'flex items-center gap-1.5 text-[12.5px] font-medium',
+          alert ? 'text-warning-700 dark:text-warning-400' : 'text-fg-muted',
+        )}
+      >
+        <Icon size={14} aria-hidden className="shrink-0" />
+        {label}
+      </p>
+      <p
+        className={cn(
+          'mt-1.5 text-[30px] leading-9 font-semibold tracking-[-0.02em] tabular-nums',
+          alert ? 'text-warning-700 dark:text-warning-400' : 'text-fg-heading',
+        )}
       >
         {value}
+        {outOf !== undefined && (
+          <span className="text-[15px] font-medium tracking-normal text-fg-muted"> / {outOf}</span>
+        )}
       </p>
-      {hint && <p className="mt-1 text-xs text-fg-subtle">{hint}</p>}
-    </Card>
+      {outOf !== undefined ? (
+        <div className="mt-2.5 h-1 rounded-full bg-border-subtle" aria-hidden>
+          <div className="h-1 rounded-full bg-chart-available" style={{ width: `${share}%` }} />
+        </div>
+      ) : (
+        hint && (
+          <p
+            className={cn(
+              'mt-0.5 text-xs',
+              alert ? 'text-warning-700 dark:text-warning-400' : 'text-fg-muted',
+            )}
+          >
+            {hint}
+          </p>
+        )
+      )}
+    </div>
   )
 }

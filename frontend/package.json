@@ -11,6 +11,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@hookform/resolvers": "^7.0.12",
     "@tanstack/react-query": "^5.108.5",
     "clsx": "^2.1.1",

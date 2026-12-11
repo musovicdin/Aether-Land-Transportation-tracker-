@@ -24,11 +24,13 @@ const TABS = REPORT_KEYS.map((id) => ({ id, label: REPORT_LABELS[id] }))
 
 function SummaryStats({ stats }: { stats: ReportSummaryStat[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-px overflow-hidden rounded-2xl border border-border bg-border-subtle shadow-sm">
       {stats.map((stat) => (
-        <div key={stat.label} className="rounded-xl border border-border bg-surface-subtle p-3">
-          <dt className="text-xs font-medium text-fg-muted">{stat.label}</dt>
-          <dd className="mt-1 text-xl font-semibold tabular-nums text-fg-heading">{stat.value}</dd>
+        <div key={stat.label} className="bg-surface px-5 py-4">
+          <dt className="text-[12.5px] font-medium text-fg-muted">{stat.label}</dt>
+          <dd className="mt-1 text-2xl font-semibold tracking-[-0.02em] tabular-nums text-fg-heading">
+            {stat.value}
+          </dd>
         </div>
       ))}
     </dl>

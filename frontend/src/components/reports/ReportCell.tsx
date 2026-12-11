@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { TransportReference } from '../transports/TransportReference'
 
 import { Badge } from '../Badge'
 import { formatDateTime } from '../../lib/datetime'
@@ -34,15 +34,14 @@ export function ReportCell({
     const label = String(value)
 
     return id ? (
-      <Link
-        to={`/transports/${id}`}
-        className="rounded font-medium text-fg-heading hover:text-brand-600 dark:hover:text-brand-300"
-      >
-        {label}
-      </Link>
+      <TransportReference id={id} reference={label} />
     ) : (
-      <span className="font-medium">{label}</span>
+      <TransportReference id="" reference={label} link={false} />
     )
+  }
+
+  if ((column === 'plate' || column === 'vehicle') && typeof value === 'string') {
+    return <span className="font-mono text-xs whitespace-nowrap text-fg-heading">{value}</span>
   }
 
   if (column === 'status' && typeof value === 'string') {

@@ -8,6 +8,7 @@ import { useVehicles } from '../../hooks/useVehicles'
 import { TRANSPORT_STATUS_LABELS } from '../../lib/transports'
 import { EMPTY_REPORT_FILTERS, type ReportFilters } from '../../types/reports'
 import { TRANSPORT_STATUSES, type TransportStatus } from '../../types/transports'
+import { cn } from '../../lib/cn'
 
 const PICKER_PAGE_SIZE = 100
 
@@ -23,8 +24,21 @@ function DateField({
   const id = useId()
 
   return (
-    <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-sm whitespace-nowrap text-fg-muted">
+    <div
+      className={cn(
+        'flex h-9 items-center rounded-lg border text-[13px] transition-colors',
+        value
+          ? 'border-brand-200 bg-brand-50 text-brand-800 dark:border-brand-500/40 dark:bg-brand-500/15 dark:text-brand-200'
+          : 'border-border bg-surface text-fg hover:border-border-strong',
+      )}
+    >
+      <label
+        htmlFor={id}
+        className={cn(
+          'pl-3 whitespace-nowrap',
+          value ? 'text-brand-700 dark:text-brand-300' : 'text-fg-muted',
+        )}
+      >
         {label}
       </label>
       <input
@@ -32,7 +46,7 @@ function DateField({
         type="date"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 rounded-lg border border-border bg-surface px-2.5 text-sm text-fg"
+        className="h-full rounded-lg bg-transparent pr-2.5 pl-1.5 font-medium text-inherit [color-scheme:inherit]"
       />
     </div>
   )

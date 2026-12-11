@@ -1,6 +1,6 @@
-import { Package, Pencil, Plus, TriangleAlert } from 'lucide-react'
+import { ArrowUp, Package, Pencil, Plus, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
@@ -10,7 +10,9 @@ import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { Pagination } from '../components/Pagination'
 import { FilterSelect, Toolbar } from '../components/Toolbar'
+import { StopProgress } from '../components/transports/StopProgress'
 import { TransportFormModal } from '../components/transports/TransportFormModal'
+import { TransportReference } from '../components/transports/TransportReference'
 import { useAuth } from '../hooks/useAuth'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useLocations } from '../hooks/useLocations'
@@ -92,13 +94,8 @@ export function TransportsPage() {
       header: 'Transport',
       cell: (transport) => (
         <div className="min-w-0">
-          <Link
-            to={`/transports/${transport.id}`}
-            className="font-mono text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
-          >
-            {transport.reference}
-          </Link>
-          <p className="truncate text-xs text-fg-muted">
+          <TransportReference id={transport.id} reference={transport.reference} />
+          <p className="max-w-52 truncate text-xs text-fg-muted">
             {transport.description ?? transport.externalReference ?? '—'}
           </p>
         </div>
@@ -109,12 +106,16 @@ export function TransportsPage() {
       hideBelow: 'lg',
       cell: (transport) => (
         <div className="min-w-0">
-          <p className="truncate text-sm text-fg">{describeRoute(transport.route) ?? 'No stops'}</p>
-          <p className="text-xs text-fg-muted">
-            {transport.route.stopCount === 0
-              ? 'Add a stop to plan it'
-              : `${transport.route.completedStops}/${transport.route.stopCount} stops served`}
-          </p>
+          <p className="mb-1.5 text-fg-heading">{describeRoute(transport.route) ?? 'No stops'}</p>
+          {transport.route.stopCount === 0 ? (
+            <p className="text-xs text-fg-muted">Add a stop to plan it</p>
+          ) : (
+            <StopProgress
+              completed={transport.route.completedStops}
+              total={transport.route.stopCount}
+              className="max-w-40"
+            />
+          )}
         </div>
       ),
     },
@@ -123,10 +124,14 @@ export function TransportsPage() {
       hideBelow: 'md',
       cell: (transport) => (
         <div className="min-w-0">
-          <p className="truncate font-mono text-xs text-fg">
-            {transport.vehicle?.plate ?? '—'}
-          </p>
-          <p className="truncate text-xs text-fg-muted">
+          {transport.vehicle ? (
+            <span className="inline-block rounded-md border border-border px-1.5 py-px font-mono text-xs whitespace-nowrap text-fg-heading">
+              {transport.vehicle.plate}
+            </span>
+          ) : (
+            <p className="text-xs text-fg-subtle">No vehicle</p>
+          )}
+          <p className="mt-1 truncate text-xs text-fg-muted">
             {transport.driver
               ? `${transport.driver.firstName} ${transport.driver.lastName}`
               : 'No driver'}
@@ -139,7 +144,7 @@ export function TransportsPage() {
       hideBelow: 'sm',
       cell: (transport) => (
         <div className="min-w-0">
-          <p className="text-sm whitespace-nowrap">
+          <p className="whitespace-nowrap text-fg-heading">
             {transport.plannedDepartureAt
               ? formatDateTime(transport.plannedDepartureAt, timeZone)
               : 'Not scheduled'}
@@ -153,21 +158,27 @@ export function TransportsPage() {
     {
       header: 'Status',
       cell: (transport) => (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-col items-start gap-1">
           <Badge tone={TRANSPORT_STATUS_TONES[transport.status]} dot>
             {TRANSPORT_STATUS_LABELS[transport.status]}
           </Badge>
-          {transport.isDelayed && (
-            <Badge tone="warning">
-              <TriangleAlert size={11} aria-hidden className="shrink-0" />
-              Delayed
-            </Badge>
-          )}
-          {transport.hasException && <Badge tone="error">Exception</Badge>}
-          {transport.priority !== 'normal' && (
-            <Badge tone={TRANSPORT_PRIORITY_TONES[transport.priority]}>
-              {TRANSPORT_PRIORITY_LABELS[transport.priority]}
-            </Badge>
+          {(transport.isDelayed || transport.hasException || transport.priority !== 'normal') && (
+            <div className="flex flex-wrap gap-1">
+              {transport.hasException && <Badge tone="error">Exception</Badge>}
+              {transport.isDelayed && (
+                <Badge tone="warning" icon={<TriangleAlert size={11} aria-hidden className="shrink-0" />}>
+                  Delayed
+                </Badge>
+              )}
+              {transport.priority !== 'normal' && (
+                <Badge
+                  tone={TRANSPORT_PRIORITY_TONES[transport.priority]}
+                  icon={<ArrowUp size={11} aria-hidden className="shrink-0" />}
+                >
+                  {TRANSPORT_PRIORITY_LABELS[transport.priority]}
+                </Badge>
+              )}
+            </div>
           )}
         </div>
       ),
@@ -176,7 +187,7 @@ export function TransportsPage() {
       header: 'Actions',
       align: 'right',
       cell: (transport) => (
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1">
           <Button variant="secondary" size="sm" onClick={() => void navigate(`/transports/${transport.id}`)}>
             Open
           </Button>
@@ -292,6 +303,7 @@ export function TransportsPage() {
 
             <FilterSelect
               label="Sort"
+              highlight={false}
               value={`${query.sort}:${query.direction}`}
               onChange={(value) => {
                 const [sort, direction] = value.split(':')
